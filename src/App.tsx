@@ -1,33 +1,27 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-
 function App() {
-  const [count, setCount] = useState(0)
+
+  const data = [
+    { id: 1, city: 'Herat', lat: 34.3529, lon: 62.2040 },
+    { id: 2, city: 'Kabul', lat: 34.5553, lon: 69.2075 },
+    { id: 3, city: 'Mazar-i-Sharif', lat: 36.7090, lon: 67.1109 },
+    { id: 4, city: 'Kandahar', lat: 31.6289, lon: 65.7372 },
+    { id: 5, city: 'Jalalabad', lat: 34.4344, lon: 70.4478 },
+  ]
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+    <h1>Weather App</h1>
+
+    <select>
+      {
+        data.map((location)=> (
+          <option key={location.id} value={location.city}>
+            {location.city}
+          </option>
+        ))
+      }
+    </select>
+      
     </>
   )
 }
