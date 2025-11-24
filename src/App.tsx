@@ -1,5 +1,6 @@
 function App() {
 
+  // Sample data for locations
   const data = [
     { id: 1, city: 'Herat', lat: 34.3529, lon: 62.2040 },
     { id: 2, city: 'Kabul', lat: 34.5553, lon: 69.2075 },
@@ -27,3 +28,4 @@ function App() {
 }
 
 export default App
+//https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={API key}
