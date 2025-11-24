@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { getCurrentWeather } from "./service/api";
+import { WeatherData } from "./types/weather";
 
+// Define City interface
 interface City {
   id: number;
   city: string;
@@ -10,16 +12,16 @@ interface City {
 
 // Sample data for locations
 const data = [
-  { id: 1, city: 'Herat', lat: 34.3529, lon: 62.2040 },
-  { id: 2, city: 'Kabul', lat: 34.5553, lon: 69.2075 },
-  { id: 3, city: 'Mazar-i-Sharif', lat: 36.7090, lon: 67.1109 },
-  { id: 4, city: 'Kandahar', lat: 31.6289, lon: 65.7372 },
-  { id: 5, city: 'Jalalabad', lat: 34.4344, lon: 70.4478 },
+  { id: 1, name: 'Herat', lat: 34.3529, lon: 62.2040 },
+  { id: 2, name: 'Kabul', lat: 34.5553, lon: 69.2075 },
+  { id: 3, name: 'Mazar-i-Sharif', lat: 36.7090, lon: 67.1109 },
+  { id: 4, name: 'Kandahar', lat: 31.6289, lon: 65.7372 },
+  { id: 5, name: 'Jalalabad', lat: 34.4344, lon: 70.4478 },
 ]
 
 function App() {
 
-  const [weatherData, setWeatherData] = useState();
+  const [weatherData, setWeatherData] = useState<WeatherData>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>)=> {
     const {value} = e.target;
@@ -36,11 +38,15 @@ function App() {
     <>
     <h1>Weather App</h1>
 
+    <h3>Pressure: {WeatherData?.main.pressure}</h3>
+    <h3>Temperature: {WeatherData?.main.temp}</h3>
+    <h3>Wind speed: {WeatherData?.wind.speed}</h3>
+
     <select onChange={handleChange}>
       {
-        data.map((location)=> (
-          <option key={location.id} value={JSON.stringify(location)}>
-            {location.city}
+        data.map((city)=> (
+          <option key={city.id} value={JSON.stringify(city)}>
+            {city.name}
           </option>
         ))
       }
