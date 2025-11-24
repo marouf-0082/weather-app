@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { getCurrentWeather } from "./service/api";
-import { WeatherData } from "./types/weather";
+import { getCurrentWeather } from "./api/api";
+import type { WeatherData } from "./server/App";
 
 // Define City interface
 interface City {
@@ -11,50 +11,47 @@ interface City {
 }
 
 // Sample data for locations
-const data = [
-  { id: 1, name: 'Herat', lat: 34.3529, lon: 62.2040 },
-  { id: 2, name: 'Kabul', lat: 34.5553, lon: 69.2075 },
-  { id: 3, name: 'Mazar-i-Sharif', lat: 36.7090, lon: 67.1109 },
-  { id: 4, name: 'Kandahar', lat: 31.6289, lon: 65.7372 },
-  { id: 5, name: 'Jalalabad', lat: 34.4344, lon: 70.4478 },
-]
+const cities = [
+  { id: 1, name: "Herat", lat: 34.3529, lon: 62.204 },
+  { id: 2, name: "Kabul", lat: 34.5553, lon: 69.2075 },
+  { id: 3, name: "Mazar-i-Sharif", lat: 36.709, lon: 67.1109 },
+  { id: 4, name: "Kandahar", lat: 31.6289, lon: 65.7372 },
+  { id: 5, name: "Jalalabad", lat: 34.4344, lon: 70.4478 },
+];
 
 function App() {
+  const [weatherData, setWeatherData] = useState<WeatherData>();
 
-  const [weatherData, setWeatherData] = useState<WeatherData>(null);
-
-  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>)=> {
-    const {value} = e.target;
+  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const { value } = e.target;
 
     const selectionLocation: City = JSON.parse(value);
 
-    getCurrentWeather(selectionLocation.lat, selectionLocation.lon).then((res) => {
-      setWeatherData(res)
-    })
-
-  }
+    getCurrentWeather(selectionLocation.lat, selectionLocation.lon).then(
+      (res) => {
+        setWeatherData(res);
+      }
+    );
+  };
 
   return (
     <>
-    <h1>Weather App</h1>
+      <h1>Weather App</h1>
 
-    <h3>Pressure: {WeatherData?.main.pressure}</h3>
-    <h3>Temperature: {WeatherData?.main.temp}</h3>
-    <h3>Wind speed: {WeatherData?.wind.speed}</h3>
+      <h3>Pressure: {weatherData?.main.pressure}</h3>
+      <h3>Temperature: {weatherData?.main.temp}</h3>
+      <h3>Wind speed: {weatherData?.wind.speed}</h3>
 
-    <select onChange={handleChange}>
-      {
-        data.map((city)=> (
+      <select onChange={handleChange}>
+        {cities.map((city) => (
           <option key={city.id} value={JSON.stringify(city)}>
             {city.name}
           </option>
-        ))
-      }
-    </select>
-      
+        ))}
+      </select>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
 //https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={API key}
