@@ -35,21 +35,28 @@ function App() {
   };
 
   return (
-    <>
+    <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+
+    <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', flexDirection: 'column', backgroundColor: '#ddd', width: '400px' , height: '500px', borderRadius: '10px'}}>
       <h1>Weather App</h1>
 
-      <h3>Pressure: {weatherData?.main.pressure}</h3>
-      <h3>Temperature: {weatherData?.main.temp}</h3>
-      <h3>Wind speed: {weatherData?.wind.speed}</h3>
+      <h3>Pressure: {weatherData?.main?.pressure ?? "-"}</h3>
+      <h3>
+        Temperature: {weatherData?.main?.temp ? `${(
+          weatherData.main.temp - 273.15
+        ).toFixed(1)} °C` : "-"}
+      </h3>
+      <h3>Wind speed: {weatherData?.wind?.speed ?? "-"}</h3>
 
-      <select onChange={handleChange}>
+      <select onChange={handleChange} style={{padding: '5px'}}>
         {cities.map((city) => (
           <option key={city.id} value={JSON.stringify(city)}>
             {city.name}
           </option>
         ))}
       </select>
-    </>
+    </div>
+    </div>
   );
 }
 
